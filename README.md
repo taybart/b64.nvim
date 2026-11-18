@@ -30,7 +30,31 @@ p = require('b64').dec(b)
 print(p) -- hello world
 ```
 
+Text is replaced in place (charwise, linewise or blockwise selections), so
+`vi"` then encode/decode works on the contents of a string. Decoding accepts
+whitespace, the URL-safe alphabet (`-_`) and missing padding; invalid input
+reports an error and leaves the buffer untouched.
+
+Requires Neovim 0.10+.
+
+#### Options
+
+```lua
+-- reselect the new text after encoding/decoding
+vim.g.b64_select_after_serde = true
+
+-- by default, decoding that produces binary (non-utf8 / control chars) warns
+-- and leaves the buffer unchanged. force it once with :B64Decode! or
+-- require('b64').decode({ force = true }), or turn the check off:
+vim.g.b64_binary_check = false
+```
+
 #### Recommended Keymaps
+
+```lua
+vim.keymap.set('x', '<leader>be', function() require('b64').encode() end)
+vim.keymap.set('x', '<leader>bd', function() require('b64').decode() end)
+```
 
 ```vim
 vnoremap <silent> <leader>be :<c-u>lua require("b64").encode()<cr>
